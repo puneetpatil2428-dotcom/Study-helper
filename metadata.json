@@ -1,0 +1,6 @@
+{
+  "name": "StudySync",
+  "description": "Student study planner, task manager, Pomodoro focus timer, SMART goals, and academic analytics app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

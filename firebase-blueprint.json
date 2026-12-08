@@ -1,0 +1,137 @@
+{
+  "databaseId": "ai-studio-android-70491641-d1a3-473b-b9d2-3bffd78a1ed3",
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner profile storing user metadata, friend code, and leveling progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "totalFocusMinutes": { "type": "integer" },
+        "sessionsCompleted": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "nextSessionMinutes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "friendCode",
+        "level",
+        "xp",
+        "totalFocusMinutes",
+        "sessionsCompleted",
+        "currentStreak",
+        "nextSessionMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FriendCodeEntry": {
+      "title": "FriendCodeEntry",
+      "description": "Public lookup record mapping an 8-character friend code to a non-PII user identity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "friendCode", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII competitive study progress record for friends and global leaderboard rankings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "friendCode": { "type": "string" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "totalFocusMinutes": { "type": "integer" },
+        "sessionsCompleted": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "nextSessionMinutes": { "type": "integer" },
+        "visibleOnLeaderboard": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "friendCode",
+        "level",
+        "xp",
+        "totalFocusMinutes",
+        "sessionsCompleted",
+        "currentStreak",
+        "nextSessionMinutes",
+        "visibleOnLeaderboard",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or accepted friendship between two authenticated StudySync users.",
+      "type": "object",
+      "properties": {
+        "requesterUid": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterCode": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "recipientCode": { "type": "string" },
+        "participantUids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "requesterUid",
+        "requesterName",
+        "requesterCode",
+        "recipientUid",
+        "recipientName",
+        "recipientCode",
+        "participantUids",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile"
+    },
+    "/friendCodes/{friendCode}": {
+      "schema": { "$ref": "#/entities/FriendCodeEntry" },
+      "description": "Exact-ID friend code lookup without collection enumeration"
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII competitive leaderboard entries filtered by visibleOnLeaderboard"
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Participant-scoped friend requests and accepted friendships"
+    }
+  }
+}

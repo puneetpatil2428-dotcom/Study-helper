@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySync — Study Planner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="550866ea30070297===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F8FC',
+        'on-background': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'on-surface-muted': '#6B7280',
+        'surface-subtle': '#F3F4F6',
+        'surface-hover': '#EEF0F6',
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'on-sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-active': '#1E293B',
+        'primary': '#494BD6',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#07006C',
+        'secondary': '#6D3BD7',
+        'on-secondary': '#FFFFFF',
+        'secondary-accent': '#8B5CF6',
+        'secondary-container': '#E9DDFF',
+        'on-secondary-container': '#23005C',
+        'success': '#0C875E',
+        'success-text': '#006C49',
+        'success-tint': '#ECFDF5',
+        'warning': '#A56A07',
+        'warning-text': '#855300',
+        'warning-tint': '#FFFBEB',
+        'danger': '#D83D3D',
+        'danger-text': '#B91A24',
+        'danger-tint': '#FEF2F2',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'sidebar-width': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased pb-24 lg:pb-0">
+  <div class="min-h-screen flex bg-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-sidebar/60 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Dark Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar flex flex-col justify-between border-r border-sidebar-hover -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between px-2 pt-2">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent rounded">
+            <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-accent to-secondary-accent flex items-center justify-center text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">StudySync</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted">Plan. Focus. Achieve.</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Main sections">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../study-planner/StudyPlanner.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Study Planner</span>
+          </a>
+          <a href="../my-tasks/MyTasks.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">My Tasks</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../focus-mode/FocusMode.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Focus Mode</span>
+          </a>
+          <a href="../assignments/Assignments.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">Assignments</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../smart-goals/SmartGoals.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">SMART Goals</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="flex items-center justify-between gap-2 p-2 rounded hover:bg-sidebar-hover transition-colors duration-state-change">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Maya Lin</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted truncate">CS Junior · GPA 3.8</p>
+            </div>
+          </div>
+          <a href="#settings" aria-label="Account settings" class="p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-sidebar-width">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-md lg:px-gutter-xl py-3">
+        <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="hidden sm:flex items-center gap-2 text-on-surface-muted">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">today</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tuesday, Dec 8, 2026</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full max-w-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md sr-only">Search study sessions</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+              <input id="planner-search" type="search" placeholder="Filter by subject or topic..." class="w-full pl-9 pr-3 py-2 rounded bg-surface-subtle border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:bg-surface focus:outline-none focus:border-primary-accent focus:ring-2 focus:ring-primary-container">
+            </label>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-muted border border-outline hover:bg-surface-subtle hover:text-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+            </button>
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" title="Maya Lin">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Study Planner</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">Organize daily study blocks and weekly timetables with conflict alerts.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="inline-flex p-1 rounded bg-surface-subtle border border-outline" role="tablist" aria-label="Planner view">
+              <button id="view-daily-btn" type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded bg-surface text-on-surface shadow-sm font-label text-label-lg transition-colors duration-state-change">Daily</button>
+              <button id="view-weekly-btn" type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded text-on-surface hover:bg-surface/60 font-label text-label-lg transition-colors duration-state-change">Weekly</button>
+            </div>
+            <button id="add-session-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Study Session</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Subject Legend -->
+        <section aria-label="Subject color key" class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Computer Science</span>
+          <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Mathematics</span>
+          <span class="px-3 py-1 rounded-full bg-success-tint text-success-text font-label text-label-md">Biology</span>
+          <span class="px-3 py-1 rounded-full bg-warning-tint text-warning-text font-label text-label-md">Writing</span>
+        </section>
+
+        <!-- Daily View -->
+        <section id="daily-panel" class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Daily Timetable</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Select a day to review or adjust scheduled study blocks</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" id="day-selector">
+              <!-- Populated by JS -->
+            </div>
+          </header>
+          <div id="daily-sessions-list" class="flex flex-col gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Weekly View -->
+        <section id="weekly-panel" class="hidden bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Weekly Overview (Dec 7 – Dec 13)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Compare study load across all seven days</p>
+          </header>
+          <div id="weekly-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="../study-planner/StudyPlanner.html" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm">Planner</span>
+      </a>
+      <a href="../my-tasks/MyTasks.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+        <span data-design-text-token="label-sm">Tasks</span>
+      </a>
+      <a href="../focus-mode/FocusMode.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm">Focus</span>
+      </a>
+      <button id="mobile-more-btn" type="button" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Add / Edit Study Session with Conflict Detection -->
+  <div id="session-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="session-modal-title">
+    <div class="bg-surface rounded-xl border border-outline shadow-xl w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="session-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add Study Session</h3>
+        <button id="close-session-modal" type="button" aria-label="Close modal" class="p-1.5 rounded text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="conflict-warning" class="hidden p-3 rounded bg-danger-tint border border-danger text-danger-text font-body text-body-sm flex items-start gap-2" role="alert">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+        <span id="conflict-warning-text">This time overlaps an existing study session.</span>
+      </div>
+      <form id="session-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="session-edit-id">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Subject</span>
+          <select id="session-subject" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Biology">Biology</option>
+            <option value="Writing">Writing</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Session topic</span>
+          <input id="session-topic" type="text" required placeholder="e.g., CS 301: Shortest Path Proofs" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Description</span>
+          <input id="session-desc" type="text" placeholder="Chapters, problem sets, or goals" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Day</span>
+            <select id="session-day" class="w-full px-2 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Mon">Mon</option>
+              <option value="Tue" selected>Tue</option>
+              <option value="Wed">Wed</option>
+              <option value="Thu">Thu</option>
+              <option value="Fri">Fri</option>
+              <option value="Sat">Sat</option>
+              <option value="Sun">Sun</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Start</span>
+            <input id="session-start" type="time" required value="14:00" class="w-full px-2 py-2 rounded border border-outline-strong bg-surface text-on-surface font-mono text-mono-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">End</span>
+            <input id="session-end" type="time" required value="15:30" class="w-full px-2 py-2 rounded border border-outline-strong bg-surface text-on-surface font-mono text-mono-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button id="cancel-session-modal" type="button" class="px-gutter-md py-2 rounded border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      let selectedDay = 'Tue';
+      let searchFilter = '';
+      let sessions = [
+        { id: 'sp-1', day: 'Mon', start: '09:00', end: '10:30', subject: 'Computer Science', topic: 'CS 301: Divide & Conquer Recurrences', desc: 'Master theorem practice problems' },
+        { id: 'sp-2', day: 'Tue', start: '08:30', end: '10:00', subject: 'Computer Science', topic: 'CS 301: Dynamic Programming Review', desc: 'Memoization vs bottom-up tabulation' },
+        { id: 'sp-3', day: 'Tue', start: '10:30', end: '12:00', subject: 'Mathematics', topic: 'MATH 240: Eigenvalues & Eigenvectors', desc: 'Problem set 6, questions 1–8' },
+        { id: 'sp-4', day: 'Tue', start: '13:30', end: '15:00', subject: 'Biology', topic: 'BIO 115: Cell Signaling Lab Prep', desc: 'Review protocol and pre-lab notes' },
+        { id: 'sp-5', day: 'Wed', start: '11:00', end: '12:30', subject: 'Writing', topic: 'WRIT 202: Literature Synthesis Draft', desc: 'Outline 3 primary sources' },
+        { id: 'sp-6', day: 'Thu', start: '14:00', end: '16:00', subject: 'Mathematics', topic: 'MATH 240: Orthogonal Projections', desc: 'Gram-Schmidt process exercises' },
+        { id: 'sp-7', day: 'Fri', start: '10:00', end: '11:30', subject: 'Computer Science', topic: 'CS 301: Graph Traversal Mock Quiz', desc: 'Timed BFS and DFS review' }
+      ];
+
+      function subjectBadge(subj) {
+        if (subj === 'Computer Science') return 'bg-primary-container text-on-primary-container';
+        if (subj === 'Mathematics') return 'bg-secondary-container text-on-secondary-container';
+        if (subj === 'Biology') return 'bg-success-tint text-success-text';
+        return 'bg-warning-tint text-warning-text';
+      }
+
+      function toMinutes(hhmm) {
+        const [h, m] = hhmm.split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function format12(hhmm) {
+        const [hS, mS] = hhmm.split(':');
+        let h = parseInt(hS, 10);
+        const ap = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return h + ':' + mS + ' ' + ap;
+      }
+
+      function renderDaySelector() {
+        const el = document.getElementById('day-selector');
+        el.innerHTML = DAYS.map(d => `
+          <button type="button" data-day="${d}" class="px-3 py-1.5 rounded font-label text-label-md transition-colors duration-state-change ${d === selectedDay ? 'bg-primary text-on-primary' : 'bg-surface-subtle text-on-surface hover:bg-surface-hover'}">${d}</button>
+        `).join('');
+      }
+
+      function renderDaily() {
+        const list = document.getElementById('daily-sessions-list');
+        const items = sessions
+          .filter(s => s.day === selectedDay)
+          .filter(s => !searchFilter || s.topic.toLowerCase().includes(searchFilter) || s.subject.toLowerCase().includes(searchFilter))
+          .sort((a, b) => a.start.localeCompare(b.start));
+
+        if (!items.length) {
+          list.innerHTML = '<div class="p-gutter-lg rounded bg-surface-subtle border border-outline text-center"><p class="font-body text-body-md text-on-surface-muted">No study sessions scheduled for ' + selectedDay + '. Click Add Study Session to plan one.</p></div>';
+          return;
+        }
+
+        list.innerHTML = items.map(s => `
+          <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm p-gutter-md rounded border border-outline bg-surface hover:bg-surface-subtle/60">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-mono-md text-primary tabular-nums">${format12(s.start)} – ${format12(s.end)}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${subjectBadge(s.subject)}">${s.subject}</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">${s.topic}</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">${s.desc || 'Focused study block'}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="edit" data-id="${s.id}" aria-label="Edit session" class="p-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" data-action="delete" data-id="${s.id}" aria-label="Delete session" class="p-2 rounded text-on-surface-muted hover:text-danger-text hover:bg-danger-tint">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderWeekly() {
+        const grid = document.getElementById('weekly-grid');
+        grid.innerHTML = DAYS.map(day => {
+          const dayItems = sessions
+            .filter(s => s.day === day)
+            .filter(s => !searchFilter || s.topic.toLowerCase().includes(searchFilter) || s.subject.toLowerCase().includes(searchFilter))
+            .sort((a, b) => a.start.localeCompare(b.start));
+
+          return `
+            <div class="p-gutter-md rounded-lg border ${day === 'Tue' ? 'border-primary-accent bg-primary-container/20' : 'border-outline bg-surface-subtle/50'} flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">${day}</span>
+                <span class="font-label text-label-sm text-on-surface-muted">${dayItems.length} blocks</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                ${dayItems.length ? dayItems.map(s => `
+                  <div class="p-2.5 rounded bg-surface border border-outline flex flex-col gap-1">
+                    <span class="font-mono text-mono-md text-on-surface-muted tabular-nums">${format12(s.start)}</span>
+                    <span class="font-label text-label-md text-on-surface">${s.topic}</span>
+                    <span class="self-start px-2 py-0.5 rounded-full font-label text-label-sm ${subjectBadge(s.subject)}">${s.subject}</span>
+                  </div>
+                `).join('') : '<p class="font-body text-body-sm text-on-surface-muted py-2">Open day</p>'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderDaySelector();
+        renderDaily();
+        renderWeekly();
+      }
+
+      // View switcher
+      const dailyBtn = document.getElementById('view-daily-btn');
+      const weeklyBtn = document.getElementById('view-weekly-btn');
+      const dailyPanel = document.getElementById('daily-panel');
+      const weeklyPanel = document.getElementById('weekly-panel');
+
+      dailyBtn.addEventListener('click', function () {
+        dailyPanel.classList.remove('hidden');
+        weeklyPanel.classList.add('hidden');
+        dailyBtn.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+        dailyBtn.classList.remove('text-on-surface-muted');
+        weeklyBtn.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+        weeklyBtn.classList.add('text-on-surface-muted');
+      });
+
+      weeklyBtn.addEventListener('click', function () {
+        weeklyPanel.classList.remove('hidden');
+        dailyPanel.classList.add('hidden');
+        weeklyBtn.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+        weeklyBtn.classList.remove('text-on-surface-muted');
+        dailyBtn.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+        dailyBtn.classList.add('text-on-surface-muted');
+      });
+
+      document.getElementById('day-selector').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-day]');
+        if (!btn) return;
+        selectedDay = btn.getAttribute('data-day');
+        renderAll();
+      });
+
+      document.getElementById('planner-search').addEventListener('input', function (e) {
+        searchFilter = e.target.value.trim().toLowerCase();
+        renderAll();
+      });
+
+      // Modal & Conflict detection
+      const modal = document.getElementById('session-modal');
+      const conflictBox = document.getElementById('conflict-warning');
+      const conflictText = document.getElementById('conflict-warning-text');
+
+      function openModal(item) {
+        conflictBox.classList.add('hidden');
+        document.getElementById('session-modal-title').textContent = item ? 'Edit Study Session' : 'Add Study Session';
+        document.getElementById('session-edit-id').value = item ? item.id : '';
+        document.getElementById('session-subject').value = item ? item.subject : 'Computer Science';
+        document.getElementById('session-topic').value = item ? item.topic : '';
+        document.getElementById('session-desc').value = item ? item.desc : '';
+        document.getElementById('session-day').value = item ? item.day : selectedDay;
+        document.getElementById('session-start').value = item ? item.start : '15:30';
+        document.getElementById('session-end').value = item ? item.end : '17:00';
+        modal.classList.remove('hidden');
+      }
+
+      document.getElementById('add-session-btn').addEventListener('click', () => openModal(null));
+      document.getElementById('close-session-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancel-session-modal').addEventListener('click', () => modal.classList.add('hidden'));
+
+      document.getElementById('session-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('session-edit-id').value;
+        const subject = document.getElementById('session-subject').value;
+        const topic = document.getElementById('session-topic').value.trim();
+        const desc = document.getElementById('session-desc').value.trim();
+        const day = document.getElementById('session-day').value;
+        const start = document.getElementById('session-start').value;
+        const end = document.getElementById('session-end').value;
+
+        const sMin = toMinutes(start);
+        const eMin = toMinutes(end);
+        if (eMin <= sMin) {
+          conflictText.textContent = 'End time must be after start time.';
+          conflictBox.classList.remove('hidden');
+          return;
+        }
+
+        const overlap = sessions.find(s => s.id !== editId && s.day === day && sMin < toMinutes(s.end) && eMin > toMinutes(s.start));
+        if (overlap) {
+          conflictText.textContent = 'Schedule conflict with "' + overlap.topic + '" (' + format12(overlap.start) + ' – ' + format12(overlap.end) + '). Choose another time.';
+          conflictBox.classList.remove('hidden');
+          return;
+        }
+
+        if (editId) {
+          const item = sessions.find(s => s.id === editId);
+          if (item) Object.assign(item, { subject, topic, desc, day, start, end });
+        } else {
+          sessions.push({ id: 'sp-' + Date.now(), subject, topic, desc, day, start, end });
+        }
+        selectedDay = day;
+        modal.classList.add('hidden');
+        renderAll();
+      });
+
+      document.getElementById('daily-sessions-list').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-action') === 'edit') {
+          const item = sessions.find(s => s.id === id);
+          if (item) openModal(item);
+        } else {
+          sessions = sessions.filter(s => s.id !== id);
+          renderAll();
+        }
+      });
+
+      // Mobile sidebar
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      document.getElementById('mobile-more-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

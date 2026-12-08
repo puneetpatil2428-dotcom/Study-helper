@@ -1,0 +1,226 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function isValidFriendCodeId(code) {
+      return code is string && code.size() >= 6 && code.size() <= 12 && code.matches('^[A-Z0-9]+$');
+    }
+
+    function isValidDisplayName(name) {
+      return name is string && name.size() >= 1 && name.size() <= 60;
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() <= 120;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'userId', 'displayName', 'email', 'friendCode',
+          'level', 'xp', 'totalFocusMinutes', 'sessionsCompleted',
+          'currentStreak', 'nextSessionMinutes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'displayName', 'email', 'friendCode',
+          'level', 'xp', 'totalFocusMinutes', 'sessionsCompleted',
+          'currentStreak', 'nextSessionMinutes', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && isValidDisplayName(data.displayName)
+        && isValidEmail(data.email)
+        && isValidFriendCodeId(data.friendCode)
+        && data.level is int && data.level >= 1 && data.level <= 500
+        && data.xp is int && data.xp >= 0 && data.xp <= 10000000
+        && data.totalFocusMinutes is int && data.totalFocusMinutes >= 0 && data.totalFocusMinutes <= 10000000
+        && data.sessionsCompleted is int && data.sessionsCompleted >= 0 && data.sessionsCompleted <= 1000000
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000
+        && data.nextSessionMinutes is int && data.nextSessionMinutes >= 5 && data.nextSessionMinutes <= 180
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFriendCodeEntry(data) {
+      return data.keys().hasAll(['userId', 'displayName', 'friendCode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'displayName', 'friendCode', 'createdAt', 'updatedAt'])
+        && isValidId(data.userId)
+        && isValidDisplayName(data.displayName)
+        && isValidFriendCodeId(data.friendCode)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+          'userId', 'displayName', 'friendCode', 'level', 'xp',
+          'totalFocusMinutes', 'sessionsCompleted', 'currentStreak',
+          'nextSessionMinutes', 'visibleOnLeaderboard', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'displayName', 'friendCode', 'level', 'xp',
+          'totalFocusMinutes', 'sessionsCompleted', 'currentStreak',
+          'nextSessionMinutes', 'visibleOnLeaderboard', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && isValidDisplayName(data.displayName)
+        && isValidFriendCodeId(data.friendCode)
+        && data.level is int && data.level >= 1 && data.level <= 500
+        && data.xp is int && data.xp >= 0 && data.xp <= 10000000
+        && data.totalFocusMinutes is int && data.totalFocusMinutes >= 0 && data.totalFocusMinutes <= 10000000
+        && data.sessionsCompleted is int && data.sessionsCompleted >= 0 && data.sessionsCompleted <= 1000000
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000
+        && data.nextSessionMinutes is int && data.nextSessionMinutes >= 5 && data.nextSessionMinutes <= 180
+        && data.visibleOnLeaderboard is bool
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFriendship(data) {
+      return data.keys().hasAll([
+          'requesterUid', 'requesterName', 'requesterCode',
+          'recipientUid', 'recipientName', 'recipientCode',
+          'participantUids', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'requesterUid', 'requesterName', 'requesterCode',
+          'recipientUid', 'recipientName', 'recipientCode',
+          'participantUids', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.requesterUid)
+        && isValidDisplayName(data.requesterName)
+        && isValidFriendCodeId(data.requesterCode)
+        && isValidId(data.recipientUid)
+        && isValidDisplayName(data.recipientName)
+        && isValidFriendCodeId(data.recipientCode)
+        && data.requesterUid != data.recipientUid
+        && data.participantUids is list
+        && data.participantUids.size() == 2
+        && data.participantUids.hasAll([data.requesterUid, data.recipientUid])
+        && data.status in ['pending', 'accepted', 'declined']
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    // 1. Private User Profile (PII isolated to owner only)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && incoming().userId == request.auth.uid
+        && isValidUserProfile(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'email', 'friendCode', 'level', 'xp',
+          'totalFocusMinutes', 'sessionsCompleted', 'currentStreak',
+          'nextSessionMinutes', 'updatedAt'
+        ])
+        && isValidUserProfile(incoming());
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    // 2. Exact-ID Friend Code Lookup (No collection scraping)
+    match /friendCodes/{friendCode} {
+      allow get: if isSignedIn() && isValidFriendCodeId(friendCode);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidFriendCodeId(friendCode)
+        && incoming().userId == request.auth.uid
+        && incoming().friendCode == friendCode
+        && isValidFriendCodeEntry(incoming());
+      allow update: if isSignedIn()
+        && isValidFriendCodeId(friendCode)
+        && existing().userId == request.auth.uid
+        && incoming().userId == existing().userId
+        && incoming().friendCode == existing().friendCode
+        && incoming().createdAt == existing().createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        && isValidFriendCodeEntry(incoming());
+      allow delete: if isSignedIn()
+        && isValidFriendCodeId(friendCode)
+        && existing().userId == request.auth.uid;
+    }
+
+    // 3. Public Non-PII Leaderboard Entries
+    match /leaderboard/{userId} {
+      allow get: if isSignedIn()
+        && isValidId(userId)
+        && (existing().visibleOnLeaderboard == true || isOwner(userId));
+      allow list: if isSignedIn() && existing().visibleOnLeaderboard == true;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && incoming().userId == request.auth.uid
+        && isValidLeaderboardEntry(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'friendCode', 'level', 'xp',
+          'totalFocusMinutes', 'sessionsCompleted', 'currentStreak',
+          'nextSessionMinutes', 'visibleOnLeaderboard', 'updatedAt'
+        ])
+        && isValidLeaderboardEntry(incoming());
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    // 4. Participant-Scoped Friend Requests & Accepted Friendships
+    match /friendships/{friendshipId} {
+      allow get: if isSignedIn()
+        && isValidId(friendshipId)
+        && request.auth.uid in existing().participantUids;
+      allow list: if isSignedIn()
+        && request.auth.uid in existing().participantUids;
+      allow create: if isSignedIn()
+        && isValidId(friendshipId)
+        && incoming().requesterUid == request.auth.uid
+        && incoming().status == 'pending'
+        && isValidFriendship(incoming());
+      allow update: if isSignedIn()
+        && isValidId(friendshipId)
+        && existing().status == 'pending'
+        && request.auth.uid == existing().recipientUid
+        && incoming().status in ['accepted', 'declined']
+        && incoming().requesterUid == existing().requesterUid
+        && incoming().recipientUid == existing().recipientUid
+        && incoming().createdAt == existing().createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && isValidFriendship(incoming());
+      allow delete: if isSignedIn()
+        && isValidId(friendshipId)
+        && request.auth.uid in existing().participantUids;
+    }
+
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

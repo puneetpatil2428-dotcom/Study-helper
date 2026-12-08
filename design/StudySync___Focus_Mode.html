@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySync — Focus Mode</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="550866ea30070297===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F8FC',
+        'on-background': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'on-surface-muted': '#6B7280',
+        'surface-subtle': '#F3F4F6',
+        'surface-hover': '#EEF0F6',
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'on-sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-active': '#1E293B',
+        'primary': '#494BD6',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#07006C',
+        'secondary': '#6D3BD7',
+        'on-secondary': '#FFFFFF',
+        'secondary-accent': '#8B5CF6',
+        'secondary-container': '#E9DDFF',
+        'on-secondary-container': '#23005C',
+        'success': '#0C875E',
+        'success-text': '#006C49',
+        'success-tint': '#ECFDF5',
+        'warning': '#A56A07',
+        'warning-text': '#855300',
+        'warning-tint': '#FFFBEB',
+        'danger': '#D83D3D',
+        'danger-text': '#B91A24',
+        'danger-tint': '#FEF2F2',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'sidebar-width': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased pb-24 lg:pb-0">
+  <div class="min-h-screen flex bg-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-sidebar/60 hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar flex flex-col justify-between border-r border-sidebar-hover -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between px-2 pt-2">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-accent to-secondary-accent flex items-center justify-center text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">StudySync</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted">Plan. Focus. Achieve.</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Main sections">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../study-planner/StudyPlanner.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Study Planner</span>
+          </a>
+          <a href="../my-tasks/MyTasks.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">My Tasks</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="../focus-mode/FocusMode.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Focus Mode</span>
+          </a>
+          <a href="../assignments/Assignments.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">Assignments</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../smart-goals/SmartGoals.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">SMART Goals</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="flex items-center justify-between gap-2 p-2 rounded hover:bg-sidebar-hover">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Maya Lin</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted truncate">CS Junior · GPA 3.8</p>
+            </div>
+          </div>
+          <a href="#settings" aria-label="Account settings" class="p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div id="focus-shell" class="flex-1 min-w-0 flex flex-col lg:pl-sidebar-width">
+      <header id="focus-topbar" class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-md lg:px-gutter-xl py-3">
+        <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="hidden sm:flex items-center gap-2 text-on-surface-muted">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">today</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tuesday, Dec 8, 2026</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="distraction-free-btn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fullscreen</span>
+              <span id="df-label">Distraction-Free</span>
+            </button>
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" title="Maya Lin">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1120px] w-full mx-auto flex flex-col gap-gutter-lg items-center justify-center">
+        <!-- Completion Banner (shown when a session ends) -->
+        <div id="session-complete-banner" class="hidden w-full p-gutter-md rounded-lg bg-success-tint border border-success text-success-text flex flex-wrap items-center justify-between gap-gutter-sm" role="status">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-lg">Focus session complete! Take a well-earned break.</span>
+          </div>
+          <button id="start-break-btn" type="button" class="px-3 py-1.5 rounded bg-success text-on-primary font-label text-label-md">Start Break</button>
+        </div>
+
+        <!-- Main Circular Pomodoro Card -->
+        <section class="w-full bg-surface rounded-xl border border-outline p-gutter-xl shadow-sm flex flex-col items-center gap-gutter-lg">
+          <!-- Mode Tabs -->
+          <div class="inline-flex flex-wrap justify-center p-1 rounded-full bg-surface-subtle border border-outline gap-1" role="tablist" aria-label="Timer mode">
+            <button type="button" data-mode="focus" class="px-3 sm:px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">Focus (25m)</button>
+            <button type="button" data-mode="short" class="px-3 sm:px-4 py-1.5 rounded-full text-on-surface hover:bg-surface font-label text-label-md">Short Break (5m)</button>
+            <button type="button" data-mode="long" class="px-3 sm:px-4 py-1.5 rounded-full text-on-surface hover:bg-surface font-label text-label-md">Long Break (15m)</button>
+          </div>
+
+          <!-- Circular SVG Countdown -->
+          <div class="relative w-64 h-64 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="#E5E7EB" stroke-width="12"></circle>
+              <circle id="timer-ring" cx="110" cy="110" r="96" fill="none" stroke="#494BD6" stroke-width="12" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="0" style="transform-box: fill-box; transform-origin: center;"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-1">
+              <span id="mode-label" data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Focus Session</span>
+              <p id="pomodoro-display" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">25:00</p>
+              <span id="motivational-msg" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center px-6">Stay with one problem at a time.</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button id="pm-start-btn" type="button" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent transition-colors duration-state-change">
+              <span id="pm-start-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+              <span id="pm-start-text" data-design-text-token="label-lg">Start</span>
+            </button>
+            <button id="pm-reset-btn" type="button" class="inline-flex items-center gap-2 px-gutter-md py-3 rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Reset</span>
+            </button>
+            <button id="pm-skip-btn" type="button" class="inline-flex items-center gap-2 px-gutter-md py-3 rounded border border-outline-strong bg-surface text-on-surface font-label text-label-lg hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skip_next</span>
+              <span data-design-text-token="label-lg">Skip Session</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Session Info & Custom Durations -->
+        <section id="focus-details-grid" class="w-full grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Current Focus Target</h2>
+            <div class="flex flex-col gap-3">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Subject</span>
+                <select id="focus-subject" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+                  <option>CS 301 · Algorithms</option>
+                  <option>MATH 240 · Linear Algebra</option>
+                  <option>BIO 115 · Cell Biology</option>
+                  <option>WRIT 202 · Academic Writing</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Current task</span>
+                <input id="focus-task-input" type="text" value="Dynamic Programming Problem Set 4" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Session Progress &amp; Durations</h2>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-3 rounded bg-surface-subtle">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Completed Sessions</p>
+                <p id="pm-completed-count" class="font-headline text-headline-md text-on-surface tabular-nums">3 / 4</p>
+              </div>
+              <div class="p-3 rounded bg-surface-subtle">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Total Focus Time</p>
+                <p id="pm-total-time" class="font-headline text-headline-md text-on-surface tabular-nums">75 min</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Focus (m)</span>
+                <input id="dur-focus" type="number" min="1" max="90" value="25" class="w-full px-2.5 py-1.5 rounded border border-outline-strong bg-surface font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Short (m)</span>
+                <input id="dur-short" type="number" min="1" max="30" value="5" class="w-full px-2.5 py-1.5 rounded border border-outline-strong bg-surface font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Long (m)</span>
+                <input id="dur-long" type="number" min="1" max="60" value="15" class="w-full px-2.5 py-1.5 rounded border border-outline-strong bg-surface font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              </label>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="../study-planner/StudyPlanner.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm">Planner</span>
+      </a>
+      <a href="../my-tasks/MyTasks.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+        <span data-design-text-token="label-sm">Tasks</span>
+      </a>
+      <a href="../focus-mode/FocusMode.html" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm">Focus</span>
+      </a>
+      <button id="mobile-more-btn" type="button" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const CIRCUMFERENCE = 2 * Math.PI * 96;
+      let mode = 'focus';
+      let durations = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+      let remaining = durations.focus;
+      let running = false;
+      let interval = null;
+      let completedSessions = 3;
+      let totalMinutes = 75;
+      let distractionFree = false;
+
+      const display = document.getElementById('pomodoro-display');
+      const ring = document.getElementById('timer-ring');
+      const modeLabel = document.getElementById('mode-label');
+      const startText = document.getElementById('pm-start-text');
+      const startIcon = document.getElementById('pm-start-icon');
+      const banner = document.getElementById('session-complete-banner');
+
+      function updateUI() {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        display.textContent = m + ':' + s;
+        const total = durations[mode];
+        const progress = total > 0 ? (total - remaining) / total : 0;
+        ring.style.strokeDashoffset = String(CIRCUMFERENCE * progress);
+        document.getElementById('pm-completed-count').textContent = (completedSessions % 4) + ' / 4';
+        document.getElementById('pm-total-time').textContent = totalMinutes + ' min';
+      }
+
+      function switchMode(nextMode) {
+        clearInterval(interval);
+        running = false;
+        mode = nextMode;
+        remaining = durations[mode];
+        startText.textContent = 'Start';
+        startIcon.textContent = 'play_arrow';
+        modeLabel.textContent = mode === 'focus' ? 'Focus Session' : mode === 'short' ? 'Short Break' : 'Long Break';
+        document.querySelectorAll('[data-mode]').forEach(btn => {
+          const active = btn.getAttribute('data-mode') === mode;
+          btn.className = active
+            ? 'px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'px-4 py-1.5 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-md';
+        });
+        updateUI();
+      }
+
+      document.getElementById('pm-start-btn').addEventListener('click', function () {
+        banner.classList.add('hidden');
+        if (running) {
+          clearInterval(interval);
+          running = false;
+          startText.textContent = 'Resume';
+          startIcon.textContent = 'play_arrow';
+        } else {
+          running = true;
+          startText.textContent = 'Pause';
+          startIcon.textContent = 'pause';
+          interval = setInterval(function () {
+            if (remaining > 0) {
+              remaining -= 1;
+              updateUI();
+            } else {
+              clearInterval(interval);
+              running = false;
+              if (mode === 'focus') {
+                completedSessions += 1;
+                totalMinutes += Math.round(durations.focus / 60);
+              }
+              banner.classList.remove('hidden');
+              startText.textContent = 'Start';
+              startIcon.textContent = 'play_arrow';
+              updateUI();
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('pm-reset-btn').addEventListener('click', () => switchMode(mode));
+      document.getElementById('pm-skip-btn').addEventListener('click', function () {
+        if (mode === 'focus') {
+          switchMode((completedSessions + 1) % 4 === 0 ? 'long' : 'short');
+        } else {
+          switchMode('focus');
+        }
+      });
+      document.getElementById('start-break-btn').addEventListener('click', function () {
+        banner.classList.add('hidden');
+        switchMode(completedSessions % 4 === 0 ? 'long' : 'short');
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.getAttribute('data-mode')));
+      });
+
+      ['focus', 'short', 'long'].forEach(k => {
+        document.getElementById('dur-' + k).addEventListener('change', function (e) {
+          const val = Math.max(1, parseInt(e.target.value, 10) || 1);
+          durations[k] = val * 60;
+          if (mode === k && !running) {
+            remaining = durations[k];
+            updateUI();
+          }
+        });
+      });
+
+      document.getElementById('distraction-free-btn').addEventListener('click', function () {
+        distractionFree = !distractionFree;
+        document.getElementById('app-sidebar').classList.toggle('lg:hidden', distractionFree);
+        document.getElementById('focus-shell').classList.toggle('lg:pl-sidebar-width', !distractionFree);
+        document.getElementById('focus-details-grid').classList.toggle('hidden', distractionFree);
+        document.getElementById('df-label').textContent = distractionFree ? 'Exit Focus View' : 'Distraction-Free';
+      });
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      document.getElementById('mobile-more-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      updateUI();
+    })();
+  </script>
+
+
+</body></html>

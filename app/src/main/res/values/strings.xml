@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">StudySync</string>
+    <string name="tagline">Plan. Focus. Achieve.</string>
+    <string name="cd_open_nav">Open navigation menu</string>
+    <string name="cd_close_nav">Close navigation menu</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_account_settings">Account settings</string>
+    <string name="cd_reset_timer">Reset focus timer</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_edit_item">Edit item</string>
+    <string name="accessibility_service_description">Detects when a blocked app is opened during an active StudySync focus session and returns you to StudySync to protect your study time.</string>
+    <string name="blocker_service_label">StudySync Focus App Blocker</string>
+</resources>

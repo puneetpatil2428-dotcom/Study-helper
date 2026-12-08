@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySync — My Tasks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="550866ea30070297===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F8FC',
+        'on-background': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'on-surface-muted': '#6B7280',
+        'surface-subtle': '#F3F4F6',
+        'surface-hover': '#EEF0F6',
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'on-sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-active': '#1E293B',
+        'primary': '#494BD6',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#07006C',
+        'secondary': '#6D3BD7',
+        'on-secondary': '#FFFFFF',
+        'secondary-accent': '#8B5CF6',
+        'secondary-container': '#E9DDFF',
+        'on-secondary-container': '#23005C',
+        'success': '#0C875E',
+        'success-text': '#006C49',
+        'success-tint': '#ECFDF5',
+        'warning': '#A56A07',
+        'warning-text': '#855300',
+        'warning-tint': '#FFFBEB',
+        'danger': '#D83D3D',
+        'danger-text': '#B91A24',
+        'danger-tint': '#FEF2F2',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'sidebar-width': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased pb-24 lg:pb-0">
+  <div class="min-h-screen flex bg-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-sidebar/60 hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar flex flex-col justify-between border-r border-sidebar-hover -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between px-2 pt-2">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-accent to-secondary-accent flex items-center justify-center text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">StudySync</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted">Plan. Focus. Achieve.</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Main sections">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../study-planner/StudyPlanner.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Study Planner</span>
+          </a>
+          <a href="../my-tasks/MyTasks.html" aria-current="page" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">My Tasks</span>
+            </span>
+            <span id="sidebar-pending-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">4</span>
+          </a>
+          <a href="../focus-mode/FocusMode.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Focus Mode</span>
+          </a>
+          <a href="../assignments/Assignments.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">Assignments</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../smart-goals/SmartGoals.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">SMART Goals</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="flex items-center justify-between gap-2 p-2 rounded hover:bg-sidebar-hover">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Maya Lin</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted truncate">CS Junior · GPA 3.8</p>
+            </div>
+          </div>
+          <a href="#settings" aria-label="Account settings" class="p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-sidebar-width">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-md lg:px-gutter-xl py-3">
+        <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="hidden sm:flex items-center gap-2 text-on-surface-muted">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">today</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tuesday, Dec 8, 2026</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full max-w-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md sr-only">Search tasks</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+              <input id="tasks-search" type="search" placeholder="Search tasks or subjects..." class="w-full pl-9 pr-3 py-2 rounded bg-surface-subtle border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:bg-surface focus:outline-none focus:border-primary-accent focus:ring-2 focus:ring-primary-container">
+            </label>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-muted border border-outline hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+            </button>
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" title="Maya Lin">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">My Tasks</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">Categorize study, assignment, exam, and personal tasks by priority.</p>
+          </div>
+          <button id="open-task-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New Task</span>
+          </button>
+        </section>
+
+        <!-- Category Tabs & Status Filter -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div id="category-tabs" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Task categories">
+            <button type="button" data-cat="All" class="px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+            <button type="button" data-cat="Study" class="px-3.5 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-surface-subtle">Study</button>
+            <button type="button" data-cat="Assignment" class="px-3.5 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-surface-subtle">Assignment</button>
+            <button type="button" data-cat="Examination" class="px-3.5 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-surface-subtle">Examination</button>
+            <button type="button" data-cat="Personal" class="px-3.5 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-surface-subtle">Personal</button>
+          </div>
+          <select id="status-filter" aria-label="Filter by completion status" class="px-3 py-2 rounded border border-outline bg-surface text-on-surface font-label text-label-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </section>
+
+        <!-- Task List Card -->
+        <section class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <ul id="task-manager-list" class="flex flex-col gap-3">
+            <!-- Populated by JS -->
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="../study-planner/StudyPlanner.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm">Planner</span>
+      </a>
+      <a href="../my-tasks/MyTasks.html" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+        <span data-design-text-token="label-sm">Tasks</span>
+      </a>
+      <a href="../focus-mode/FocusMode.html" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm">Focus</span>
+      </a>
+      <button id="mobile-more-btn" type="button" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Task Modal -->
+  <div id="new-task-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="new-task-title">
+    <div class="bg-surface rounded-xl border border-outline shadow-xl w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="new-task-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create Task</h3>
+        <button id="close-new-task" type="button" aria-label="Close modal" class="p-1.5 rounded text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="new-task-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Task title</span>
+          <input id="tm-title" type="text" required placeholder="e.g., Practice past midterm paper" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Description</span>
+          <input id="tm-desc" type="text" placeholder="Optional notes or checklist" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Category</span>
+            <select id="tm-category" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Study">Study</option>
+              <option value="Assignment">Assignment</option>
+              <option value="Examination">Examination</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Subject</span>
+            <input id="tm-subject" type="text" value="CS 301" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Priority</span>
+            <select id="tm-priority" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Due date</span>
+            <input id="tm-due" type="text" value="Dec 10, 5:00 PM" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button id="cancel-new-task" type="button" class="px-gutter-md py-2 rounded border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let activeCategory = 'All';
+      let statusFilter = 'all';
+      let query = '';
+      let tasks = [
+        { id: 't1', title: 'Submit CS 301 Problem Set 4', desc: 'Complete dynamic programming proofs 1–4', subject: 'CS 301', category: 'Assignment', priority: 'High', due: 'Today, 5:00 PM', completed: false },
+        { id: 't2', title: 'Review Linear Algebra Midterm Topics', desc: 'Diagonalization and inner product spaces', subject: 'MATH 240', category: 'Examination', priority: 'High', due: 'Dec 11, 9:00 AM', completed: false },
+        { id: 't3', title: 'Annotate 3 Journal Articles', desc: 'Highlight thesis and methodology sections', subject: 'WRIT 202', category: 'Study', priority: 'Medium', due: 'Today, 9:00 PM', completed: false },
+        { id: 't4', title: 'Pick up lab goggles from bookstore', desc: 'Required before Thursday afternoon lab', subject: 'Personal', category: 'Personal', priority: 'Low', due: 'Dec 9, 3:00 PM', completed: false },
+        { id: 't5', title: 'Complete BIO 115 Pre-Lab Quiz', desc: 'Online module on Canvas', subject: 'BIO 115', category: 'Assignment', priority: 'High', due: 'Today, 12:00 PM', completed: true }
+      ];
+
+      function prioClass(p) {
+        if (p === 'High') return 'bg-danger-tint text-danger-text';
+        if (p === 'Medium') return 'bg-warning-tint text-warning-text';
+        return 'bg-surface-subtle text-on-surface';
+      }
+
+      function render() {
+        const pending = tasks.filter(t => !t.completed).length;
+        document.getElementById('sidebar-pending-badge').textContent = String(pending);
+
+        const filtered = tasks.filter(t => {
+          if (activeCategory !== 'All' && t.category !== activeCategory) return false;
+          if (statusFilter === 'pending' && t.completed) return false;
+          if (statusFilter === 'completed' && !t.completed) return false;
+          if (query && !t.title.toLowerCase().includes(query) && !t.subject.toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        const list = document.getElementById('task-manager-list');
+        if (!filtered.length) {
+          list.innerHTML = '<li class="p-gutter-lg rounded bg-surface-subtle border border-outline text-center font-body text-body-md text-on-surface-muted">No tasks match the current filter.</li>';
+          return;
+        }
+
+        list.innerHTML = filtered.map(t => `
+          <li class="flex items-start justify-between gap-gutter-sm p-gutter-md rounded border border-outline bg-surface hover:bg-surface-subtle/60">
+            <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" data-action="toggle" data-id="${t.id}" ${t.completed ? 'checked' : ''} class="mt-1 w-4 h-4 rounded border-outline-strong text-primary focus:ring-primary-accent">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-title text-title-md text-on-surface ${t.completed ? 'line-through text-on-surface-muted' : ''}">${t.title}</span>
+                ${t.desc ? '<span class="font-body text-body-sm text-on-surface-muted">' + t.desc + '</span>' : ''}
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${prioClass(t.priority)}">${t.priority}</span>
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm bg-primary-container text-on-primary-container">${t.category}</span>
+                  <span class="font-label text-label-sm text-on-surface-muted">${t.subject}</span>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Due: ${t.due}</span>
+                </div>
+              </div>
+            </label>
+            <button type="button" data-action="delete" data-id="${t.id}" aria-label="Delete task" class="p-1.5 rounded text-on-surface-muted hover:text-danger-text hover:bg-danger-tint shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </li>
+        `).join('');
+      }
+
+      document.getElementById('category-tabs').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-cat');
+        this.querySelectorAll('[data-cat]').forEach(b => {
+          const active = b.getAttribute('data-cat') === activeCategory;
+          b.className = active
+            ? 'px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'px-3.5 py-2 rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-surface-subtle';
+        });
+        render();
+      });
+
+      document.getElementById('status-filter').addEventListener('change', e => { statusFilter = e.target.value; render(); });
+      document.getElementById('tasks-search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); render(); });
+
+      document.getElementById('task-manager-list').addEventListener('change', function (e) {
+        const cb = e.target.closest('[data-action="toggle"]');
+        if (!cb) return;
+        const item = tasks.find(t => t.id === cb.getAttribute('data-id'));
+        if (item) item.completed = cb.checked;
+        render();
+      });
+
+      document.getElementById('task-manager-list').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action="delete"]');
+        if (!btn) return;
+        tasks = tasks.filter(t => t.id !== btn.getAttribute('data-id'));
+        render();
+      });
+
+      const modal = document.getElementById('new-task-modal');
+      document.getElementById('open-task-modal-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('close-new-task').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancel-new-task').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('new-task-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        tasks.unshift({
+          id: 't-' + Date.now(),
+          title: document.getElementById('tm-title').value.trim(),
+          desc: document.getElementById('tm-desc').value.trim(),
+          category: document.getElementById('tm-category').value,
+          subject: document.getElementById('tm-subject').value.trim() || 'General',
+          priority: document.getElementById('tm-priority').value,
+          due: document.getElementById('tm-due').value.trim() || 'Today',
+          completed: false
+        });
+        this.reset();
+        modal.classList.add('hidden');
+        render();
+      });
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      document.getElementById('mobile-more-btn').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+      backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

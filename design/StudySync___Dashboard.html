@@ -1,0 +1,1026 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySync — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="550866ea30070297===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F7F8FC',
+        'on-background': '#1F2937',
+        'surface': '#FFFFFF',
+        'on-surface': '#1F2937',
+        'on-surface-muted': '#6B7280',
+        'surface-subtle': '#F3F4F6',
+        'surface-hover': '#EEF0F6',
+        'sidebar': '#111827',
+        'on-sidebar': '#F9FAFB',
+        'on-sidebar-muted': '#9CA3AF',
+        'sidebar-hover': '#1F2937',
+        'sidebar-active': '#1E293B',
+        'primary': '#494BD6',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#6366F1',
+        'primary-container': '#E1E0FF',
+        'on-primary-container': '#07006C',
+        'secondary': '#6D3BD7',
+        'on-secondary': '#FFFFFF',
+        'secondary-accent': '#8B5CF6',
+        'secondary-container': '#E9DDFF',
+        'on-secondary-container': '#23005C',
+        'success': '#0C875E',
+        'success-text': '#006C49',
+        'success-tint': '#ECFDF5',
+        'warning': '#A56A07',
+        'warning-text': '#855300',
+        'warning-tint': '#FFFBEB',
+        'danger': '#D83D3D',
+        'danger-text': '#B91A24',
+        'danger-tint': '#FEF2F2',
+        'outline': '#E5E7EB',
+        'outline-strong': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+        'sidebar-width': '250px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased pb-24 lg:pb-0">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-sidebar/60 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Dark Sidebar (250px on desktop, slide-over drawer on mobile) -->
+    <aside id="app-sidebar" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-sidebar-width min-h-screen bg-sidebar text-on-sidebar flex flex-col justify-between border-r border-sidebar-hover -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2 pt-2">
+          <a href="#dashboard" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent rounded">
+            <span class="w-9 h-9 rounded bg-gradient-to-br from-primary-accent to-secondary-accent flex items-center justify-center text-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar leading-tight">StudySync</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted">Plan. Focus. Achieve.</span>
+            </span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-1" aria-label="Main sections">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-sidebar-active text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#study-planner" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Study Planner</span>
+          </a>
+          <a href="#my-tasks" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+              <span data-design-text-token="label-lg">My Tasks</span>
+            </span>
+            <span id="nav-tasks-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#focus-mode" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Focus Mode</span>
+          </a>
+          <a href="#assignments" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">Assignments</span>
+          </a>
+          <a href="#analytics" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="#smart-goals" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+            <span data-design-text-token="label-lg">SMART Goals</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-sidebar-muted hover:bg-sidebar-hover hover:text-on-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Bottom Profile & Settings Shortcut -->
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="flex items-center justify-between gap-2 p-2 rounded hover:bg-sidebar-hover transition-colors duration-state-change">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Maya Lin</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted truncate">CS Junior · GPA 3.8</p>
+            </div>
+          </div>
+          <a href="#settings" aria-label="Account settings" class="p-1.5 rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-active shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-sidebar-width pb-20 lg:pb-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-md lg:px-gutter-xl py-3">
+        <div class="max-w-[1360px] mx-auto flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline text-on-surface hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <div class="hidden sm:flex items-center gap-2 text-on-surface-muted">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">today</span>
+              <span id="topbar-date" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tuesday, Dec 8, 2026</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+            <!-- Search Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full max-w-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md sr-only">Search tasks and schedule</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+              <input id="dashboard-search" type="search" placeholder="Search tasks or schedule..." class="w-full pl-9 pr-3 py-2 rounded bg-surface-subtle border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:bg-surface focus:outline-none focus:border-primary-accent focus:ring-2 focus:ring-primary-container">
+            </label>
+
+            <!-- Notification Button -->
+            <div class="relative">
+              <button id="notifications-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface-muted border border-outline transition-colors duration-state-change hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+                <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+              </button>
+              <div id="notifications-popover" class="hidden absolute right-0 mt-2 w-72 bg-surface rounded-lg border border-outline shadow-lg p-gutter-md z-30">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">Reminders</p>
+                <ul class="flex flex-col gap-2">
+                  <li class="p-2 rounded bg-surface-subtle">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Algorithms Problem Set due at 5:00 PM</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">High priority · CS 301</p>
+                  </li>
+                  <li class="p-2 rounded bg-surface-subtle">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">3 focus sessions completed this week</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">1 more for long break milestone</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- User Profile Avatar -->
+            <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md shrink-0" title="Maya Lin">
+              <span data-design-text-token="label-md">ML</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Welcome Section -->
+        <section aria-labelledby="welcome-heading" class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 id="welcome-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Good morning, Maya!</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">Ready to make today productive? <span id="welcome-date" class="sm:hidden">Tuesday, Dec 8, 2026</span></p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="quick-add-schedule-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface text-on-surface border border-outline-strong font-label text-label-lg transition-colors duration-state-change hover:bg-surface-subtle">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+              <span data-design-text-token="label-lg">Add Study Block</span>
+            </button>
+            <button id="quick-add-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-accent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Task</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Productivity Overview Cards (4 KPIs derived from live state) -->
+        <section aria-label="Productivity overview" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Card 1: Tasks Completed -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Tasks Completed</span>
+              <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p id="kpi-tasks-completed" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">2</p>
+              <span id="kpi-tasks-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-success-text bg-success-tint px-2.5 py-1 rounded-full shrink-0">of 5 today</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Study Hours -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Study Hours</span>
+              <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p id="kpi-study-hours" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">2.8h</p>
+              <span id="kpi-hours-delta" data-design-text-token="label-sm" class="font-label text-label-sm text-success-text bg-success-tint px-2.5 py-1 rounded-full shrink-0">+0.4h vs Mon</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Focus Sessions -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Focus Sessions</span>
+              <span class="w-10 h-10 rounded bg-warning-tint text-warning-text inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_fire_department</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p id="kpi-focus-sessions" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">3</p>
+              <span id="kpi-focus-minutes" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface bg-surface-subtle px-2.5 py-1 rounded-full tabular-nums shrink-0">75 min logged</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Productivity Score -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Productivity Score</span>
+              <span class="w-10 h-10 rounded bg-success-tint text-success-text inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <p id="kpi-productivity-score" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">72%</p>
+                <span id="kpi-score-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary bg-primary-container px-2.5 py-1 rounded-full shrink-0">On track</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div id="kpi-score-bar" class="h-full rounded-full bg-gradient-to-r from-primary-accent to-secondary-accent transition-all duration-surface-enter" style="width: 72%"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Two-Column Content Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left Column: Today's Schedule & Weekly Productivity Chart -->
+          <div class="xl:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Today's Schedule -->
+            <section aria-labelledby="schedule-heading" data-component-id="card-section" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="min-w-0">
+                  <h2 id="schedule-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Today&#39;s Schedule</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Plan your study blocks and track completion</p>
+                </div>
+                <button id="add-schedule-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-primary font-label text-label-lg hover:bg-primary-container/50 transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Add Block</span>
+                </button>
+              </header>
+
+              <div id="schedule-list" class="flex flex-col gap-3">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </section>
+
+            <!-- Weekly Productivity Chart -->
+            <section aria-labelledby="weekly-chart-heading" data-component-id="card-section" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 id="weekly-chart-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Weekly Study Hours</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-balance">Recorded study and focus time across the current week</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="inline-block w-2.5 h-2.5 rounded-full bg-primary-accent"></span>
+                  <span id="weekly-total-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">14.3 hrs total</span>
+                </div>
+              </header>
+
+              <div id="weekly-chart" class="pt-4">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Focus Timer Preview & Today's Tasks -->
+          <div class="xl:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Focus Timer Preview -->
+            <section aria-labelledby="focus-preview-heading" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-gradient-to-br from-primary to-secondary text-on-primary p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h2 id="focus-preview-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Focus Timer</h2>
+                  <p id="focus-session-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary text-balance">Pomodoro · Session 4 of 4 before long break</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-sidebar/30 font-label text-label-sm text-on-primary shrink-0">
+                  <span id="focus-mode-badge" data-design-text-token="label-sm">Focus</span>
+                </span>
+              </header>
+
+              <div class="flex flex-col items-center justify-center py-2 gap-2">
+                <p id="focus-timer-display" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-primary tabular-nums tracking-tight">25:00</p>
+                <p id="focus-subject-label" data-design-text-token="body-md" class="font-body text-body-md text-on-primary text-center">CS 301 · Dynamic Programming Review</p>
+              </div>
+
+              <footer class="flex items-center gap-gutter-sm pt-2">
+                <button id="focus-toggle-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-gutter-md py-2.5 rounded bg-surface text-primary font-label text-label-lg hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span id="focus-toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+                  <span id="focus-toggle-text" data-design-text-token="label-lg">Start Focus Session</span>
+                </button>
+                <button id="focus-reset-btn" type="button" aria-label="Reset focus timer" class="inline-flex items-center justify-center w-10 h-10 rounded bg-sidebar/30 text-on-primary hover:bg-sidebar/40 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+                </button>
+              </footer>
+            </section>
+
+            <!-- Today's Tasks -->
+            <section aria-labelledby="tasks-heading" data-component-id="card-section" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-lg border border-outline p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="min-w-0">
+                  <h2 id="tasks-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Today&#39;s Tasks</h2>
+                  <p id="tasks-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">3 pending tasks for today</p>
+                </div>
+                <button id="add-task-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-primary font-label text-label-lg hover:bg-primary-container/50 transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg">Add Task</span>
+                </button>
+              </header>
+
+              <ul id="tasks-list" class="flex flex-col gap-2.5">
+                <!-- Populated dynamically by JS -->
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="#dashboard" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="#study-planner" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+        <span data-design-text-token="label-sm">Planner</span>
+      </a>
+      <a href="#my-tasks" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_box</span>
+        <span data-design-text-token="label-sm">Tasks</span>
+      </a>
+      <a href="#focus-mode" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm">Focus</span>
+      </a>
+      <button id="mobile-more-btn" type="button" class="flex flex-col items-center justify-center py-1 rounded text-on-surface-muted hover:text-on-surface font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        <span data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Add / Edit Schedule Activity -->
+  <div id="schedule-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
+    <div class="bg-surface rounded-xl border border-outline shadow-xl w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="schedule-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add Study Block</h3>
+        <button id="close-schedule-modal" type="button" aria-label="Close modal" class="p-1.5 rounded text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="schedule-form" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="schedule-edit-id">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Subject or activity</span>
+          <input id="schedule-title-input" type="text" required placeholder="e.g., CS 301: Graph Algorithms" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Start time</span>
+            <input id="schedule-start-input" type="time" required value="14:00" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-mono text-mono-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">End time</span>
+            <input id="schedule-end-input" type="time" required value="15:30" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-mono text-mono-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Category</span>
+          <select id="schedule-category-input" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Biology">Biology</option>
+            <option value="Writing">Writing</option>
+          </select>
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button id="cancel-schedule-modal" type="button" class="px-gutter-md py-2 rounded border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent">Save Study Block</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Task -->
+  <div id="task-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="bg-surface rounded-xl border border-outline shadow-xl w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="task-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add New Task</h3>
+        <button id="close-task-modal" type="button" aria-label="Close modal" class="p-1.5 rounded text-on-surface-muted hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="task-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Task name</span>
+          <input id="task-title-input" type="text" required placeholder="e.g., Read Chapter 7 on Neural Nets" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Priority</span>
+            <select id="task-priority-input" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Due</span>
+            <input id="task-due-input" type="text" required value="Today, 8:00 PM" class="w-full px-3 py-2 rounded border border-outline-strong bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary-accent focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button id="cancel-task-modal" type="button" class="px-gutter-md py-2 rounded border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-accent">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'studysync_dashboard_state_v1';
+
+      const defaultState = {
+        schedule: [
+          { id: 'sch-1', title: 'CS 301: Dynamic Programming Review', start: '08:30', end: '10:00', category: 'Computer Science', completed: true },
+          { id: 'sch-2', title: 'MATH 240: Linear Algebra Problem Set', start: '10:30', end: '12:00', category: 'Mathematics', completed: true },
+          { id: 'sch-3', title: 'BIO 115: Cell Signaling Lab Prep', start: '13:30', end: '15:00', category: 'Biology', completed: false },
+          { id: 'sch-4', title: 'WRIT 202: Research Abstract Draft', start: '16:00', end: '17:00', category: 'Writing', completed: false }
+        ],
+        tasks: [
+          { id: 'tsk-1', title: 'Submit CS 301 Problem Set 4', priority: 'High', due: 'Today, 5:00 PM', completed: false },
+          { id: 'tsk-2', title: 'Annotate 3 journal articles for WRIT 202', priority: 'Medium', due: 'Today, 9:00 PM', completed: false },
+          { id: 'tsk-3', title: 'Review Eigenvalues flashcards', priority: 'Low', due: 'Tomorrow, 10:00 AM', completed: false },
+          { id: 'tsk-4', title: 'Complete BIO 115 pre-lab quiz', priority: 'High', due: 'Today, 12:00 PM', completed: true },
+          { id: 'tsk-5', title: 'Organize week 14 lecture notes', priority: 'Low', due: 'Today, 11:00 AM', completed: true }
+        ],
+        focusSessionsCompleted: 3,
+        weeklyBaselineHours: [2.4, 0, 3.2, 2.8, 3.6, 1.5, 0.8] // Mon..Sun, index 1 (Tue) computed live
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.schedule) && Array.isArray(parsed.tasks)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let searchQuery = '';
+
+      // Dynamic greeting & date
+      function updateGreetingAndDate() {
+        const now = new Date();
+        const hour = now.getHours();
+        let greeting = 'Good morning';
+        if (hour >= 12 && hour < 17) greeting = 'Good afternoon';
+        else if (hour >= 17) greeting = 'Good evening';
+
+        const welcomeEl = document.getElementById('welcome-heading');
+        if (welcomeEl) welcomeEl.textContent = greeting + ', Maya!';
+
+        const formatted = now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+        const topbarDate = document.getElementById('topbar-date');
+        const welcomeDate = document.getElementById('welcome-date');
+        if (topbarDate) topbarDate.textContent = formatted;
+        if (welcomeDate) welcomeDate.textContent = formatted;
+      }
+
+      function formatTime12(hhmm) {
+        const [hStr, mStr] = hhmm.split(':');
+        let h = parseInt(hStr, 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return h + ':' + mStr + ' ' + ampm;
+      }
+
+      function durationHours(start, end) {
+        const [sh, sm] = start.split(':').map(Number);
+        const [eh, em] = end.split(':').map(Number);
+        const mins = (eh * 60 + em) - (sh * 60 + sm);
+        return mins > 0 ? mins / 60 : 0;
+      }
+
+      function categoryStyle(cat) {
+        switch (cat) {
+          case 'Computer Science':
+            return { dot: 'bg-primary-accent', badge: 'bg-primary-container text-on-primary-container' };
+          case 'Mathematics':
+            return { dot: 'bg-secondary-accent', badge: 'bg-secondary-container text-on-secondary-container' };
+          case 'Biology':
+            return { dot: 'bg-success', badge: 'bg-success-tint text-success-text' };
+          default:
+            return { dot: 'bg-warning', badge: 'bg-warning-tint text-warning-text' };
+        }
+      }
+
+      function priorityStyle(priority) {
+        if (priority === 'High') return 'bg-danger-tint text-danger-text';
+        if (priority === 'Medium') return 'bg-warning-tint text-warning-text';
+        return 'bg-surface-subtle text-on-surface';
+      }
+
+      function computeTodayHours() {
+        const scheduleHrs = state.schedule
+          .filter(s => s.completed)
+          .reduce((acc, s) => acc + durationHours(s.start, s.end), 0);
+        const focusHrs = (state.focusSessionsCompleted * 25) / 60;
+        // Avoid double counting if user only wants combined metric; here we sum logged focus + completed blocks
+        return Number((scheduleHrs + focusHrs * 0.5).toFixed(1));
+      }
+
+      function renderKPIs() {
+        const totalTasks = state.tasks.length;
+        const completedTasks = state.tasks.filter(t => t.completed).length;
+        const pendingTasks = totalTasks - completedTasks;
+
+        document.getElementById('kpi-tasks-completed').textContent = String(completedTasks);
+        document.getElementById('kpi-tasks-delta').textContent = 'of ' + totalTasks + ' today';
+        document.getElementById('nav-tasks-count').textContent = String(pendingTasks);
+        document.getElementById('tasks-subtitle').textContent = pendingTasks === 1
+          ? '1 pending task for today'
+          : pendingTasks + ' pending tasks for today';
+
+        const todayHrs = computeTodayHours();
+        const monHrs = state.weeklyBaselineHours[0] || 0;
+        const diff = Number((todayHrs - monHrs).toFixed(1));
+        document.getElementById('kpi-study-hours').textContent = todayHrs + 'h';
+        document.getElementById('kpi-hours-delta').textContent = (diff >= 0 ? '+' : '') + diff + 'h vs Mon';
+
+        const focusCount = state.focusSessionsCompleted;
+        document.getElementById('kpi-focus-sessions').textContent = String(focusCount);
+        document.getElementById('kpi-focus-minutes').textContent = (focusCount * 25) + ' min logged';
+
+        const taskRatio = totalTasks > 0 ? completedTasks / totalTasks : 0;
+        const schedRatio = state.schedule.length > 0
+          ? state.schedule.filter(s => s.completed).length / state.schedule.length
+          : 0;
+        const focusRatio = Math.min(1, focusCount / 4);
+        const score = Math.round((taskRatio * 0.4 + schedRatio * 0.35 + focusRatio * 0.25) * 100);
+
+        document.getElementById('kpi-productivity-score').textContent = score + '%';
+        document.getElementById('kpi-score-bar').style.width = score + '%';
+        document.getElementById('kpi-score-label').textContent = score >= 75 ? 'Strong pace' : score >= 50 ? 'On track' : 'Getting started';
+      }
+
+      function renderSchedule() {
+        const container = document.getElementById('schedule-list');
+        const items = state.schedule
+          .slice()
+          .sort((a, b) => a.start.localeCompare(b.start))
+          .filter(s => !searchQuery || s.title.toLowerCase().includes(searchQuery) || s.category.toLowerCase().includes(searchQuery));
+
+        if (items.length === 0) {
+          container.innerHTML = '<div class="p-gutter-lg rounded border border-outline bg-surface-subtle text-center"><p class="font-body text-body-md text-on-surface-muted">No study blocks match your filter. Add a block to plan your day.</p></div>';
+          return;
+        }
+
+        container.innerHTML = items.map(item => {
+          const style = categoryStyle(item.category);
+          return `
+            <div class="flex items-center justify-between gap-gutter-sm p-3 rounded border border-outline bg-surface hover:bg-surface-subtle/60 transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <button
+                  type="button"
+                  data-action="toggle-schedule"
+                  data-id="${item.id}"
+                  aria-label="Toggle completion for ${item.title}"
+                  class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-state-change ${item.completed ? 'bg-success border-success text-on-primary' : 'border-outline-strong bg-surface hover:border-primary-accent'}"
+                >
+                  ${item.completed ? '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>' : ''}
+                </button>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="w-2 h-2 rounded-full ${style.dot} shrink-0"></span>
+                    <p class="font-title text-title-md text-on-surface truncate ${item.completed ? 'line-through text-on-surface-muted' : ''}">${item.title}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-1">
+                    <span class="font-mono text-mono-md text-on-surface-muted tabular-nums">${formatTime12(item.start)} – ${formatTime12(item.end)}</span>
+                    <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${style.badge}">${item.category}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="edit-schedule" data-id="${item.id}" aria-label="Edit ${item.title}" class="p-1.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" data-action="delete-schedule" data-id="${item.id}" aria-label="Delete ${item.title}" class="p-1.5 rounded text-on-surface-muted hover:text-danger-text hover:bg-danger-tint">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTasks() {
+        const list = document.getElementById('tasks-list');
+        const items = state.tasks.filter(t => !searchQuery || t.title.toLowerCase().includes(searchQuery));
+
+        if (items.length === 0) {
+          list.innerHTML = '<li class="p-gutter-lg rounded border border-outline bg-surface-subtle text-center"><p class="font-body text-body-md text-on-surface-muted">No tasks found. Click Add Task to create one.</p></li>';
+          return;
+        }
+
+        list.innerHTML = items.map(task => {
+          return `
+            <li class="flex items-start justify-between gap-gutter-sm p-3 rounded border border-outline bg-surface hover:bg-surface-subtle/60 transition-colors duration-state-change">
+              <label class="flex items-start gap-3 min-w-0 cursor-pointer flex-1">
+                <input
+                  type="checkbox"
+                  data-action="toggle-task"
+                  data-id="${task.id}"
+                  ${task.completed ? 'checked' : ''}
+                  class="mt-0.5 w-4 h-4 rounded border-outline-strong text-primary focus:ring-primary-accent"
+                >
+                <span class="flex flex-col gap-1 min-w-0">
+                  <span class="font-body text-body-md text-on-surface ${task.completed ? 'line-through text-on-surface-muted' : ''}">${task.title}</span>
+                  <span class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full font-label text-label-sm ${priorityStyle(task.priority)}">${task.priority}</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${task.due}</span>
+                  </span>
+                </span>
+              </label>
+              <button type="button" data-action="delete-task" data-id="${task.id}" aria-label="Delete ${task.title}" class="p-1 rounded text-on-surface-muted hover:text-danger-text hover:bg-danger-tint shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function renderWeeklyChart() {
+        const container = document.getElementById('weekly-chart');
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const hours = state.weeklyBaselineHours.slice();
+        hours[1] = computeTodayHours(); // Tuesday = today's live data
+
+        const maxHours = Math.max(4, ...hours);
+        const total = hours.reduce((a, b) => a + b, 0).toFixed(1);
+        document.getElementById('weekly-total-label').textContent = total + ' hrs total';
+
+        container.innerHTML = `
+          <div class="grid grid-cols-7 gap-gutter-sm items-end h-44 pt-4">
+            ${days.map((day, idx) => {
+              const val = hours[idx];
+              const pct = Math.max(6, Math.round((val / maxHours) * 100));
+              const isToday = idx === 1;
+              return `
+                <div class="flex flex-col items-center justify-end h-full gap-2">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${val}h</span>
+                  <div class="w-full max-w-[36px] flex-1 flex items-end bg-surface-subtle rounded overflow-hidden">
+                    <div
+                      class="w-full rounded-t transition-all duration-surface-enter ${isToday ? 'bg-gradient-to-t from-primary-accent to-secondary-accent' : 'bg-primary-container'}"
+                      style="height: ${pct}%"
+                      title="${day}: ${val} hrs"
+                    ></div>
+                  </div>
+                  <span class="font-label text-label-sm ${isToday ? 'text-primary font-semibold' : 'text-on-surface-muted'}">${day}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderSchedule();
+        renderTasks();
+        renderWeeklyChart();
+      }
+
+      // Focus Timer Preview logic
+      let timerSeconds = 25 * 60;
+      let timerInterval = null;
+      let timerRunning = false;
+
+      function updateTimerDisplay() {
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('focus-timer-display').textContent = mins + ':' + secs;
+      }
+
+      document.getElementById('focus-toggle-btn').addEventListener('click', function () {
+        if (timerRunning) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          document.getElementById('focus-toggle-icon').textContent = 'play_arrow';
+          document.getElementById('focus-toggle-text').textContent = 'Resume Focus';
+        } else {
+          timerRunning = true;
+          document.getElementById('focus-toggle-icon').textContent = 'pause';
+          document.getElementById('focus-toggle-text').textContent = 'Pause Session';
+          timerInterval = setInterval(function () {
+            if (timerSeconds > 0) {
+              timerSeconds -= 1;
+              updateTimerDisplay();
+            } else {
+              clearInterval(timerInterval);
+              timerRunning = false;
+              state.focusSessionsCompleted += 1;
+              saveState();
+              renderAll();
+              timerSeconds = 25 * 60;
+              updateTimerDisplay();
+              document.getElementById('focus-toggle-icon').textContent = 'play_arrow';
+              document.getElementById('focus-toggle-text').textContent = 'Start Focus Session';
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('focus-reset-btn').addEventListener('click', function () {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerSeconds = 25 * 60;
+        updateTimerDisplay();
+        document.getElementById('focus-toggle-icon').textContent = 'play_arrow';
+        document.getElementById('focus-toggle-text').textContent = 'Start Focus Session';
+      });
+
+      // Mobile sidebar drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('open-sidebar-btn').addEventListener('click', openSidebar);
+      document.getElementById('mobile-more-btn').addEventListener('click', openSidebar);
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      // Notifications popover
+      const notifBtn = document.getElementById('notifications-btn');
+      const notifPopover = document.getElementById('notifications-popover');
+      notifBtn.addEventListener('click', function () {
+        const isHidden = notifPopover.classList.contains('hidden');
+        notifPopover.classList.toggle('hidden');
+        notifBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      // Search filtering
+      document.getElementById('dashboard-search').addEventListener('input', function (e) {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderSchedule();
+        renderTasks();
+      });
+
+      // Schedule interactions
+      const scheduleModal = document.getElementById('schedule-modal');
+      function openScheduleModal(editItem) {
+        document.getElementById('schedule-modal-title').textContent = editItem ? 'Edit Study Block' : 'Add Study Block';
+        document.getElementById('schedule-edit-id').value = editItem ? editItem.id : '';
+        document.getElementById('schedule-title-input').value = editItem ? editItem.title : '';
+        document.getElementById('schedule-start-input').value = editItem ? editItem.start : '14:00';
+        document.getElementById('schedule-end-input').value = editItem ? editItem.end : '15:30';
+        document.getElementById('schedule-category-input').value = editItem ? editItem.category : 'Computer Science';
+        scheduleModal.classList.remove('hidden');
+      }
+      function closeScheduleModal() {
+        scheduleModal.classList.add('hidden');
+      }
+
+      document.getElementById('add-schedule-btn').addEventListener('click', function () { openScheduleModal(null); });
+      document.getElementById('quick-add-schedule-btn').addEventListener('click', function () { openScheduleModal(null); });
+      document.getElementById('close-schedule-modal').addEventListener('click', closeScheduleModal);
+      document.getElementById('cancel-schedule-modal').addEventListener('click', closeScheduleModal);
+
+      document.getElementById('schedule-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const editId = document.getElementById('schedule-edit-id').value;
+        const title = document.getElementById('schedule-title-input').value.trim();
+        const start = document.getElementById('schedule-start-input').value;
+        const end = document.getElementById('schedule-end-input').value;
+        const category = document.getElementById('schedule-category-input').value;
+        if (!title) return;
+
+        if (editId) {
+          const item = state.schedule.find(s => s.id === editId);
+          if (item) {
+            item.title = title;
+            item.start = start;
+            item.end = end;
+            item.category = category;
+          }
+        } else {
+          state.schedule.push({
+            id: 'sch-' + Date.now(),
+            title: title,
+            start: start,
+            end: end,
+            category: category,
+            completed: false
+          });
+        }
+        saveState();
+        renderAll();
+        closeScheduleModal();
+      });
+
+      document.getElementById('schedule-list').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'toggle-schedule') {
+          const item = state.schedule.find(s => s.id === id);
+          if (item) item.completed = !item.completed;
+          saveState();
+          renderAll();
+        } else if (action === 'edit-schedule') {
+          const item = state.schedule.find(s => s.id === id);
+          if (item) openScheduleModal(item);
+        } else if (action === 'delete-schedule') {
+          state.schedule = state.schedule.filter(s => s.id !== id);
+          saveState();
+          renderAll();
+        }
+      });
+
+      // Task interactions
+      const taskModal = document.getElementById('task-modal');
+      function openTaskModal() {
+        document.getElementById('task-title-input').value = '';
+        taskModal.classList.remove('hidden');
+      }
+      function closeTaskModal() {
+        taskModal.classList.add('hidden');
+      }
+      document.getElementById('add-task-btn').addEventListener('click', openTaskModal);
+      document.getElementById('quick-add-task-btn').addEventListener('click', openTaskModal);
+      document.getElementById('close-task-modal').addEventListener('click', closeTaskModal);
+      document.getElementById('cancel-task-modal').addEventListener('click', closeTaskModal);
+
+      document.getElementById('task-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = document.getElementById('task-title-input').value.trim();
+        const priority = document.getElementById('task-priority-input').value;
+        const due = document.getElementById('task-due-input').value.trim();
+        if (!title) return;
+
+        state.tasks.unshift({
+          id: 'tsk-' + Date.now(),
+          title: title,
+          priority: priority,
+          due: due || 'Today',
+          completed: false
+        });
+        saveState();
+        renderAll();
+        closeTaskModal();
+      });
+
+      document.getElementById('tasks-list').addEventListener('change', function (e) {
+        const checkbox = e.target.closest('[data-action="toggle-task"]');
+        if (!checkbox) return;
+        const id = checkbox.getAttribute('data-id');
+        const task = state.tasks.find(t => t.id === id);
+        if (task) {
+          task.completed = checkbox.checked;
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('tasks-list').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action="delete-task"]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        state.tasks = state.tasks.filter(t => t.id !== id);
+        saveState();
+        renderAll();
+      });
+
+      updateGreetingAndDate();
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
